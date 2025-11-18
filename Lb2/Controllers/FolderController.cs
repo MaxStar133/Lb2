@@ -45,7 +45,8 @@ namespace Lb2.API.Controllers
         public async Task<IActionResult> PutFolder(int id, FolderDto folderDto)
         {
             if (id != folderDto.Id) BadRequest();
-            if (await _folderRepository.GetFolderById(id) is null) return NotFound();
+            var folderIsNull = await _folderRepository.GetFolderById(id);
+            if (folderIsNull is null) return NotFound();
 
             Folder folder = new()
             {
@@ -59,19 +60,20 @@ namespace Lb2.API.Controllers
         [HttpPatch("{id}")]
         public async Task<IActionResult> PatchFolder(int id, string newName)
         {
-            var Folder = await _folderRepository.GetFolderById(id);
-            if (Folder is null) return NotFound();
+            var folder = await _folderRepository.GetFolderById(id);
+            if (folder is null) return NotFound();
 
-            Folder.Name = newName;
+            folder.Name = newName;
 
-            await _folderRepository.UpdateFolderById(id, Folder);
+            await _folderRepository.UpdateFolderById(id, folder);
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteFolder(int id)
         {
-            if (await _folderRepository.GetFolderById(id) is null) return NotFound();
+            var folder = await _folderRepository.GetFolderById(id);
+            if (folder is null) return NotFound();
             await _folderRepository.DeleteFolderById(id);
             return NoContent();
         }

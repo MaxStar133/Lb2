@@ -32,7 +32,7 @@ namespace Lb2.API.Controllers
             return Ok(file);
         }
 
-        [HttpPost]
+        [HttpPostS
         public async Task<IActionResult> PostFile(FileDto fileDto)
         {
 
@@ -50,7 +50,9 @@ namespace Lb2.API.Controllers
         public async Task<IActionResult> PutFile(int id, FileDto fileDto)
         {
             if (id != fileDto.Id) BadRequest();
-            if (await _fileRepository.GetFileById(id) is null) return NotFound();
+
+            var fileIsNull = await _fileRepository.GetFileById(id);
+            if (fileIsNull is null) return NotFound();
 
             DataBase.Models.File file = new()
             {
@@ -78,7 +80,8 @@ namespace Lb2.API.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteFile(int id)
         {
-            if (await _fileRepository.GetFileById(id) is null) return NotFound();
+            var file = await _fileRepository.GetFileById(id);
+            if ( file is null) return NotFound();
             await _fileRepository.DeleteFileById(id);
             return NoContent();
         }
