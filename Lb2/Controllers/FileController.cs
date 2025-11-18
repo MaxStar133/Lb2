@@ -32,7 +32,7 @@ namespace Lb2.API.Controllers
             return Ok(file);
         }
 
-        [HttpPostS
+        [HttpPost]
         public async Task<IActionResult> PostFile(FileDto fileDto)
         {
 
