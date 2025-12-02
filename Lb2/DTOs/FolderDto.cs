@@ -6,5 +6,6 @@ namespace Lb2.API.DTOs
     {
         public int Id { get; init; }
         public string Name { get; init; }
+        public List<FileDto>? Files { get; init; }
     }
 }

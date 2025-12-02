@@ -15,21 +15,39 @@ namespace Lb2.API.Controllers
         private readonly FolderRepository _folderRepository = folderRepository;
 
         [HttpGet]
-       public async Task<ActionResult<List<DataBase.Models.File>>> GetAllFiles()
+       public async Task<ActionResult<List<FileDto>>> GetAllFiles()
         {
             var files = await _fileRepository.GetAllFiles();
 
-            if (files == null) return NotFound();
-            return Ok(files);
+            if (files == null || files.Count == 0)
+                return NotFound();
+
+            var fileDtos = files.Select(f => new FileDto
+            {
+                Id = f.Id,
+                Name = f.Name,
+                Size = f.Size,
+                FolderName = f.Folder?.Name ?? ""
+            }).ToList();
+
+            return Ok(fileDtos);
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<List<DataBase.Models.File>>> GetFileById(int id)
+        public async Task<ActionResult<FileDto>> GetFileById(int id)
         {
             var file = await _fileRepository.GetFileById(id);
+            FileDto fileDto = new()
+            {
+                Id = file.Id,
+                Name = file.Name,
+                Size = file.Size,
+                FolderName = file.Folder?.Name ?? ""
+            };
+
 
             if (file == null) return NotFound();
-            return Ok(file);
+            return Ok(fileDto);
         }
 
         [HttpPost]
@@ -38,8 +56,8 @@ namespace Lb2.API.Controllers
 
             DataBase.Models.File file = new()
             {
-                Id = fileDto.Id,
                 Name = fileDto.Name,
+                Size = fileDto.Size,
                 FolderId = await _folderRepository.GetIdByName(fileDto.FolderName)
             };
             await _fileRepository.PostFile(file);
@@ -56,7 +74,6 @@ namespace Lb2.API.Controllers
 
             DataBase.Models.File file = new()
             {
-                Id = fileDto.Id,
                 Name = fileDto.Name,
                 FolderId = await _folderRepository.GetIdByName(fileDto.FolderName)
             };
@@ -65,12 +82,13 @@ namespace Lb2.API.Controllers
         }
 
         [HttpPatch("{id}")]
-        public async Task<IActionResult> PatchFile(int id, string newName)
+        public async Task<IActionResult> PatchFile(int id, string newName, double newSize)
         {
             var file = await _fileRepository.GetFileById(id);
             if (file is null) return NotFound();
 
             file.Name = newName;
+            file.Size = newSize;
             
             await _fileRepository.UpdateFileById(id, file);
             return NoContent();

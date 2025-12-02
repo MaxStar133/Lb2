@@ -10,6 +10,8 @@ namespace Lb2.API.DTOs
 
             public string Name { get; init; }
 
-            public string FolderName { get; init; }     
+            public double Size { get; init; }
+
+        public string FolderName { get; init; }     
     }
 }

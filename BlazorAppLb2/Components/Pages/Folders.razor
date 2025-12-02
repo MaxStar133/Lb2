@@ -1,0 +1,61 @@
+﻿@page "/folders"
+@inject FolderService FolderService
+
+<h3>Folders</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+@if (folders == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in folders)
+            {
+                <tr>
+                    <td>@f.Name</td>
+                    <td>
+                        <a href="/editfolder/@f.Id">Edit</a> |
+                        <button class="btn btn-danger btn-sm" @onclick="() => Delete(f.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-primary" href="/addfolder">Add Folder</a>
+
+@code {
+    List<FolderDto>? folders;
+    string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        folders = await FolderService.GetFolders();
+    }
+
+    async Task Delete(int id)
+    {
+        var ok = await FolderService.DeleteFolder(id);
+        if (!ok)
+        {
+            ErrorMessage = "Cannot delete folder!";
+            return;
+        }
+
+        folders = await FolderService.GetFolders();
+    }
+}

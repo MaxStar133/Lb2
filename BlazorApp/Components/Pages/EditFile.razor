@@ -1,0 +1,63 @@
+﻿@page "/editfile/{Id:int}"
+@inject FileService FileService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<h3>Edit File</h3>
+
+@if (file == null)
+{
+    <p>Loading...</p>
+    return;
+}
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+<EditForm Model="file" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <InputText class="form-control" @bind-Value="file.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label>Size</label>
+        <InputNumber class="form-control" @bind-Value="file.Size" />
+    </div>
+
+    <div class="mb-3">
+        <label>Folder</label>
+        <InputText class="form-control" @bind-Value="file.FolderName" />
+    </div>
+
+    <button class="btn btn-success">Save</button>
+    <button class="btn btn-secondary" @onclick="Cancel">Cancel</button>
+</EditForm>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    FileDto? file;
+    string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        file = await FileService.GetFile(Id);
+    }
+
+    async Task Save()
+    {
+        if (await FileService.UpdateFile(Id, file))
+            Navigation.NavigateTo("/files");
+        else
+            ErrorMessage = "Error updating file";
+    }
+
+    void Cancel()
+    {
+        Navigation.NavigateTo("/files");
+    }
+}

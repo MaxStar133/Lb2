@@ -12,21 +12,48 @@ namespace Lb2.API.Controllers
         private readonly FolderRepository _folderRepository = folderRepository;
 
         [HttpGet]
-        public async Task<ActionResult<List<DataBase.Models.Folder>>> GetAllFolders()
+        public async Task<ActionResult<List<FolderDto>>> GetAllFolders()
         {
-            var Folders = await _folderRepository.GetAllFolders();
+            var folders = await _folderRepository.GetAllFolders();
 
-            if (Folders == null) return NotFound();
-            return Ok(Folders);
+            if (folders == null || folders.Count == 0)
+                return NotFound();
+
+            var fileDtos = folders.Select(f => new FolderDto
+            {
+                Id = f.Id,
+                Name = f.Name,
+                Files = f.Files.Select(file => new FileDto
+                {
+                    Id = file.Id,
+                    Name = file.Name,
+                    Size = file.Size,
+                    FolderName = f.Name
+                }).ToList()
+            }).ToList();
+
+            return Ok(fileDtos);
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<List<DataBase.Models.Folder>>> GetFolderById(int id)
+        public async Task<ActionResult<FolderDto>> GetFolderById(int id)
         {
-            var Folder = await _folderRepository.GetFolderById(id);
+            var folder = await _folderRepository.GetFolderById(id);
+            if (folder == null) return NotFound();
 
-            if (Folder == null) return NotFound();
-            return Ok(Folder);
+            FolderDto folderDto = new()
+            {
+                Id = folder.Id,
+                Name = folder.Name,
+                Files = folder.Files.Select(file => new FileDto
+                {
+                    Id = file.Id,
+                    Name = file.Name,
+                    Size = file.Size,
+                    FolderName = folder.Name
+                }).ToList()
+            };
+            return Ok(folderDto);
         }
 
         [HttpPost]
@@ -34,7 +61,6 @@ namespace Lb2.API.Controllers
         {
             Folder folder = new()
             {
-                Id = folderDto.Id,
                 Name = folderDto.Name,
             };
             await _folderRepository.PostFolder(folder);
@@ -50,7 +76,6 @@ namespace Lb2.API.Controllers
 
             Folder folder = new()
             {
-                Id = folderDto.Id,
                 Name = folderDto.Name
             };
             await _folderRepository.UpdateFolderById(id, folder);

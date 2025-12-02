@@ -7,7 +7,7 @@ namespace Lb2.DataBase.Repositories
         private readonly ApplicationContext _dbContext = dbContext;
 
 
-        public async Task<List<Models.Folder>> GetAllFolders() => await _dbContext.Folders.ToListAsync();
+        public async Task<List<Models.Folder>> GetAllFolders() => await _dbContext.Folders.Include(f => f.Files).ToListAsync();
 
         public async Task<int> GetIdByName(string name)
         {
@@ -17,7 +17,7 @@ namespace Lb2.DataBase.Repositories
 
         }
 
-        public async Task<Models.Folder?> GetFolderById(int id) => await _dbContext.Folders.FirstOrDefaultAsync(f => f.Id == id);
+        public async Task<Models.Folder?> GetFolderById(int id) => await _dbContext.Folders.Include(f => f.Files).FirstOrDefaultAsync(f => f.Id == id);
 
         public async Task PostFolder(Models.Folder folder)
         {
