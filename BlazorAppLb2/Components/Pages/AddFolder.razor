@@ -1,0 +1,35 @@
+﻿@page "/addfolder"
+@inject FolderService FolderService
+@inject NavigationManager Navigation
+
+<h3>Add Folder</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+<div class="mb-3">
+    <label>Name</label>
+    <input class="form-control" @bind="folder.Name" />
+</div>
+
+<button class="btn btn-success" @onclick="Save">Save</button>
+<a href="/folders" class="btn btn-secondary ms-2">Cancel</a>
+
+@code {
+    FolderDto folder = new();
+    string? ErrorMessage;
+
+    async Task Save()
+    {
+        var ok = await FolderService.AddFolder(folder);
+        if (!ok)
+        {
+            ErrorMessage = "Error adding folder.";
+            return;
+        }
+
+        Navigation.NavigateTo("/folders");
+    }
+}

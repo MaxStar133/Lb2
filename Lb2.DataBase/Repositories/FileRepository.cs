@@ -13,9 +13,9 @@ namespace Lb2.DataBase.Repositories
     {
         private readonly ApplicationContext _dbContext = dbContext;
 
-        public async Task<List<Models.File>> GetAllFiles() => await _dbContext.Files.ToListAsync();
+        public async Task<List<Models.File>> GetAllFiles() => await _dbContext.Files.Include(f => f.Folder).ToListAsync();
 
-        public async Task<Models.File?> GetFileById(int id) => await _dbContext.Files.FirstOrDefaultAsync(f => f.Id == id);
+        public async Task<Models.File?> GetFileById(int id) => await _dbContext.Files.Include(f => f.Folder).FirstOrDefaultAsync(f => f.Id == id);
 
         public async Task PostFile(Models.File file)
         {
@@ -24,6 +24,7 @@ namespace Lb2.DataBase.Repositories
         }
         public async Task UpdateFileById(int id, Models.File file)
         {
+            file.Id = id;
                 var existingFile = await _dbContext.Files
                  .FirstOrDefaultAsync(f => f.Id == file.Id);
                 if (existingFile != null)

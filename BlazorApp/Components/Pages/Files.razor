@@ -1,0 +1,78 @@
+﻿@page "/files"
+@inject FileService FileService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<h3>Files</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+@if (files == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <button class="btn btn-primary mb-3" @onclick="AddFile">Add File</button>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Folder</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in files)
+            {
+                <tr>
+                    <td>@f.Id</td>
+                    <td>@f.Name</td>
+                    <td>@f.Size</td>
+                    <td>@f.FolderName</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" @onclick="() => Edit(f.Id)">Edit</button>
+                        <button class="btn btn-sm btn-danger" @onclick="() => Delete(f.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    List<FileDto>? files;
+    string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            files = await FileService.GetFiles();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = "Error loading files: " + ex.Message;
+        }
+    }
+
+    void AddFile() {
+        
+        Navigation.NavigateTo("/addfile");
+    }
+    void Edit(int id) => Navigation.NavigateTo($"/editfile/{id}");
+
+    async Task Delete(int id)
+    {
+        if (await FileService.DeleteFile(id))
+            files = await FileService.GetFiles();
+        else
+            ErrorMessage = "Error deleting file";
+    }
+}

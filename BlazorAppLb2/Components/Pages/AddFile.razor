@@ -1,0 +1,60 @@
+﻿@page "/addfile"
+@inject FileService FileService
+@inject NavigationManager Navigation
+
+<h3>Add File</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+<EditForm Model="file" OnValidSubmit="Save" FormName="addfileform">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <InputText class="form-control" @bind-Value="file.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label>Size</label>
+        <InputNumber class="form-control" @bind-Value="file.Size" TValue="double" />
+    </div>
+
+    <div class="mb-3">
+        <label>Folder Name</label>
+        <InputText class="form-control" @bind-Value="file.FolderName" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="/files" class="btn btn-secondary ms-2">Cancel</a>
+</EditForm>
+
+@code {
+    private FileDto file = new();
+    private string? ErrorMessage;
+
+    private async Task Save()
+    {
+        try
+        {
+            file.Id = 10;
+            file.Name = "TestFile";
+            file.Size = 0;
+            file.FolderName = "Folder1";
+            var ok = await FileService.AddFile(file);
+            if (!ok)
+            {
+                ErrorMessage = "Error adding file.";
+                return;
+            }
+
+            Navigation.NavigateTo("/files");
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Error: {ex.Message}";
+        }
+    }
+}

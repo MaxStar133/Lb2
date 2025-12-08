@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197 d17.13
+VisualStudioVersion = 17.13.35931.197
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lb2.API", "Lb2\Lb2.API.csproj", "{AF4EDC86-5D8C-4DE7-8FFD-BFAEF2E0A631}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lb2.API", "Lb2.API\Lb2.API.csproj", "{AF4EDC86-5D8C-4DE7-8FFD-BFAEF2E0A631}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lb2.DataBase", "Lb2.DataBase\Lb2.DataBase.csproj", "{C1AAFD5B-01C0-411F-927B-0AB9B34C78C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorApp", "BlazorApp\BlazorApp.csproj", "{7251C1A2-55C2-42C5-9284-A4232ADD1CF3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{C1AAFD5B-01C0-411F-927B-0AB9B34C78C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C1AAFD5B-01C0-411F-927B-0AB9B34C78C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C1AAFD5B-01C0-411F-927B-0AB9B34C78C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7251C1A2-55C2-42C5-9284-A4232ADD1CF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7251C1A2-55C2-42C5-9284-A4232ADD1CF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7251C1A2-55C2-42C5-9284-A4232ADD1CF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7251C1A2-55C2-42C5-9284-A4232ADD1CF3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

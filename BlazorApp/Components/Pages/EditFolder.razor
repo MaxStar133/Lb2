@@ -1,0 +1,51 @@
+﻿@page "/editfolder/{Id:int}"
+@inject FolderService FolderService
+@inject NavigationManager Navigation
+@rendermode InteractiveServer
+
+<h3>Edit Folder</h3>
+
+@if (folder == null)
+{
+    <p>Loading...</p>
+    return;
+}
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+<EditForm Model="folder" OnValidSubmit="Save" FormName="editfolderform">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <InputText class="form-control" @bind-Value="folder.Name" />
+    </div>
+
+    <button class="btn btn-success" @onclick="Save">Save</button>
+    <button class="btn btn-secondary" @onclick="Cancel">Cancel</button>
+</EditForm>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    FolderDto? folder;
+    string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        folder = await FolderService.GetFolder(Id);
+    }
+
+    async Task Save()
+    {
+        if (await FolderService.UpdateFolder(Id, folder))
+            Navigation.NavigateTo("/folders");
+        else
+            ErrorMessage = "Error updating folder";
+    }
+
+    void Cancel() => Navigation.NavigateTo("/folders");
+}

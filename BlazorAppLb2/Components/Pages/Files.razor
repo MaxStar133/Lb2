@@ -1,0 +1,66 @@
+﻿@page "/files"
+@inject FileService FileService
+
+
+<h3>Files</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+@if (files == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Folder</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in files)
+            {
+                <tr>
+                    <td>@f.Name</td>
+                    <td>@f.Size</td>
+                    <td>@f.FolderName</td>
+                    <td>
+                        <a href="/editfile/@f.Id">Edit</a> |
+                        <button class="btn btn-danger btn-sm" @onclick="() => Delete(f.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-primary" href="/addfile">Add File</a>
+
+@code {
+    List<FileDto>? files;
+    string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        files = await FileService.GetFiles();
+    }
+
+    async Task Delete(int id)
+    {
+        var ok = await FileService.DeleteFile(id);
+        if (!ok)
+        {
+            ErrorMessage = "Cannot delete file!";
+            return;
+        }
+
+        files = await FileService.GetFiles();
+    }
+}
