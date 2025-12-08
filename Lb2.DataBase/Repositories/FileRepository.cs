@@ -24,6 +24,7 @@ namespace Lb2.DataBase.Repositories
         }
         public async Task UpdateFileById(int id, Models.File file)
         {
+            file.Id = id;
                 var existingFile = await _dbContext.Files
                  .FirstOrDefaultAsync(f => f.Id == file.Id);
                 if (existingFile != null)

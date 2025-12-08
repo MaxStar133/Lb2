@@ -76,6 +76,7 @@ namespace Lb2.API.Controllers
 
             Folder folder = new()
             {
+                Id = folderDto.Id,
                 Name = folderDto.Name
             };
             await _folderRepository.UpdateFolderById(id, folder);
@@ -83,12 +84,13 @@ namespace Lb2.API.Controllers
         }
 
         [HttpPatch("{id}")]
-        public async Task<IActionResult> PatchFolder(int id, string newName)
+        public async Task<IActionResult> PatchFolder(int id, FolderDto folderDto)
         {
             var folder = await _folderRepository.GetFolderById(id);
             if (folder is null) return NotFound();
 
-            folder.Name = newName;
+            if (folderDto.Name != "string")
+            folder.Name = folderDto.Name;
 
             await _folderRepository.UpdateFolderById(id, folder);
             return NoContent();

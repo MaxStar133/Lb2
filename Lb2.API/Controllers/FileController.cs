@@ -75,21 +75,23 @@ namespace Lb2.API.Controllers
             DataBase.Models.File file = new()
             {
                 Name = fileDto.Name,
-                FolderId = await _folderRepository.GetIdByName(fileDto.FolderName)
+                Size = fileDto.Size,
+                FolderId = await _folderRepository.GetIdByName(fileDto.FolderName),
             };
             await _fileRepository.UpdateFileById(id, file);
             return NoContent();
         }
 
         [HttpPatch("{id}")]
-        public async Task<IActionResult> PatchFile(int id, string newName, double newSize)
+        public async Task<IActionResult> PatchFile(int id, FileDto fileDto)
         {
             var file = await _fileRepository.GetFileById(id);
             if (file is null) return NotFound();
+            if (fileDto.Name != "string") file.Name = fileDto.Name;
 
-            file.Name = newName;
-            file.Size = newSize;
-            
+            if (fileDto.Size != 0) file.Size = fileDto.Size;
+
+
             await _fileRepository.UpdateFileById(id, file);
             return NoContent();
         }

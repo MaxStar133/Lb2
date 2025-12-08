@@ -26,6 +26,7 @@ namespace Lb2.DataBase.Repositories
         }
         public async Task UpdateFolderById(int id, Models.Folder folder)
         {
+            folder.Id = id;
             var existingFolder = await _dbContext.Folders
              .FirstOrDefaultAsync(f => f.Id == folder.Id);
             if (existingFolder != null)
